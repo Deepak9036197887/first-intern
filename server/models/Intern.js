@@ -31,6 +31,11 @@ const internSchema = new mongoose.Schema({
   domain:      { type: String, required: true },
   employeeId:  { type: String, required: true },
   username:    { type: String },
+  // LinkedIn Profile URL — mandatory at signup, validated on both client & server
+  linkedinUrl: { type: String, required: true },
+  // Email is verified via OTP before the account is ever created, so this is
+  // always true for accounts created through the new signup flow.
+  isEmailVerified: { type: Boolean, default: false },
   aggregate:   { type: String, default: 'Not Completed' },
   uploadFile:  { type: String, default: '' },
   uploadedAt:  { type: Date },

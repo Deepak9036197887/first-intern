@@ -148,6 +148,10 @@ export default function AdminDashboard() {
               <thead>
                 <tr>
                   <th>Name</th>
+                  <th>Email</th>
+                  <th>LinkedIn</th>
+                  <th>Verified</th>
+                  <th>Registered</th>
                   <th>Status</th>
                   <th></th>
                   <th>Action</th>
@@ -155,10 +159,32 @@ export default function AdminDashboard() {
               </thead>
               <tbody>
                 {filtered.length === 0 ? (
-                  <tr><td colSpan={4}><div className="empty-state">No interns found.</div></td></tr>
+                  <tr><td colSpan={8}><div className="empty-state">No interns found.</div></td></tr>
                 ) : filtered.map((intern) => (
                   <tr key={intern._id} className="clickable-row" onClick={() => navigate(`/admin/intern/${intern._id}`)}>
                     <td style={{ fontWeight:700, color:"var(--ink)" }}>{intern.name}</td>
+                    <td style={{ color:"var(--muted)", fontSize:12.5 }}>{intern.email}</td>
+                    <td>
+                      {intern.linkedinUrl ? (
+                        <a href={intern.linkedinUrl} target="_blank" rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          style={{ color:"var(--brand-600)", fontSize:12.5, fontWeight:600 }}>
+                          View Profile ↗
+                        </a>
+                      ) : (
+                        <span style={{ color:"var(--muted-soft)", fontSize:12.5 }}>—</span>
+                      )}
+                    </td>
+                    <td>
+                      {intern.isEmailVerified ? (
+                        <span className="badge badge-completed">✅ Verified</span>
+                      ) : (
+                        <span className="badge badge-not-completed">❌ Not Verified</span>
+                      )}
+                    </td>
+                    <td style={{ color:"var(--muted)", fontSize:12.5 }}>
+                      {intern.createdAt ? new Date(intern.createdAt).toLocaleDateString() : "—"}
+                    </td>
                     <td><StatusBadge status={intern.aggregate || "Not Completed"} /></td>
                     <td><SortIcon status={intern.aggregate || "Not Completed"} /></td>
                     <td>

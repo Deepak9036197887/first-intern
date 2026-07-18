@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from './context/AuthContext'
 import SignUp from './pages/SignUp'
 import SignIn from './pages/SignIn'
 import AdminLogin from './pages/AdminLogin'
+import LandingPage from './pages/LandingPage'
 import InternDashboard from './pages/InternDashboard'
 import AdminDashboard from './pages/AdminDashboard'
 import InternRecord from './pages/InternRecord'
@@ -41,7 +42,7 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Navigate to="/signin" replace />} />
+          <Route path="/" element={<LandingPage />} />
           <Route path="/signup" element={<RedirectIfLoggedIn><SignUp /></RedirectIfLoggedIn>} />
           <Route path="/signin" element={<RedirectIfLoggedIn><SignIn /></RedirectIfLoggedIn>} />
           <Route path="/admin/login" element={<RedirectIfLoggedIn><AdminLogin /></RedirectIfLoggedIn>} />
